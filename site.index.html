@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ResenhaMC – Servidor de Minecraft</title>
+<meta name="claude:search" content="Site do ResenhaMC, servidor de Minecraft Java hospedado no Aternos. Tem IP para copiar, como entrar, regras, loja de VIPs (Vip, MVP, MVP+, Celestial, Beta) com cupons, seção do CEO 4edq, FAQ, botão do Discord, vários temas e animações que podem ser desligadas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#14110f;--card:#241e1a;--tx:#fff;--mut:#b9aea4;--ac:#5dbb3f;--act:#000;color-scheme:dark}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5;transition:background .4s,color .4s}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:6;border-bottom:4px solid var(--ac)}
+.logo{font-size:.95rem}.logo b{color:var(--ac)}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+nav a{color:var(--tx);text-decoration:none;opacity:.8}nav a:hover{color:var(--ac);opacity:1}
+button{font:inherit;font-weight:700;cursor:pointer;border:3px solid #000;background:var(--ac);color:var(--act);padding:10px 16px;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+button.o{background:var(--card);color:var(--tx);border-color:var(--ac)}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;text-align:center;padding:70px 18px 120px;background:linear-gradient(var(--h1,#2a6fb5),var(--h2,#7fc3f0) 70%)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(var(--g1,#5dbb3f) 0 16px,var(--g2,#7a4a26) 16px);border-top:4px solid #000}
+.cloud{position:absolute;width:110px;height:34px;background:#fff;opacity:.9;box-shadow:30px -16px 0 #fff,60px 0 0 #fff;animation:mv 40s linear infinite}
+.c2{top:90px;animation-duration:60s;animation-delay:-20s;transform:scale(.7)}
+@keyframes mv{from{left:-200px}to{left:105%}}
+.hero h1{font-size:clamp(1.6rem,6.5vw,3.2rem);margin:0 0 14px;color:#fff;text-shadow:5px 5px 0 #000;position:relative;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero p{color:#fff;text-shadow:2px 2px 0 #000;position:relative;font-weight:600;margin:0 0 20px}
+.ipbox{position:relative;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:rgba(0,0,0,.75);border:4px solid #000;padding:12px 16px}
+.ipbox code{font-size:.8rem;color:#ffe45c}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;position:relative}
+.hero .btns{justify-content:center}
+section{max-width:1000px;margin:0 auto;padding:36px 18px}
+h2{font-size:1rem;margin:0 0 20px;color:var(--ac)}h2:before{content:"■ "}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:var(--card);border:4px solid #000;box-shadow:5px 5px 0 #000;padding:18px;transition:.2s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ac)}
+.card h3{margin:0 0 8px;font-size:.8rem}
+.card p{margin:0;color:var(--mut);font-size:.92rem}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--ac);color:var(--act);font-size:.7rem;margin-bottom:10px;border:3px solid #000}
+.vip .price{font-size:1.4rem;font-weight:800;color:var(--ac);margin:6px 0}
+.vip .old{text-decoration:line-through;color:var(--mut);font-size:.9rem;display:block;min-height:1.3em}
+.vip ul{list-style:none;padding:0;margin:10px 0 14px;color:var(--mut);font-size:.9rem}
+.vip.top{border-color:#ffd500}.tag{background:#ffd500;color:#000;font-size:.6rem;padding:3px 6px;margin-left:6px}
+.cp{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+input{padding:10px;border:3px solid #000;background:#fff;color:#000;font:inherit}
+.msg{min-height:1.5em;font-weight:700;margin-bottom:12px}
+ol.rules{margin:0;padding-left:22px;color:var(--mut)}ol.rules li{margin:6px 0}
+.ceo{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--card);padding:22px;border:4px solid var(--ac);box-shadow:6px 6px 0 #000}
+.av{overflow:hidden;width:96px;height:96px;background:var(--ac);color:var(--act);display:grid;place-items:center;font-size:1.3rem;border:4px solid #000;animation:bob 3s ease-in-out infinite}
+details{background:var(--card);border:3px solid #000;margin-bottom:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:8px 0 0}
+#panel{position:fixed;right:14px;top:calc(66px + env(safe-area-inset-top,0px));background:var(--card);border:4px solid var(--ac);padding:16px;width:min(300px,92vw);display:none;z-index:9;box-shadow:6px 6px 0 #000}
+#panel.on{display:block}
+.th{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 14px}
+.th i{height:34px;cursor:pointer;border:3px solid #000}.th i:hover{outline:3px solid #fff}
+.rv{opacity:0;transform:translateY(30px);transition:.7s}.rv.in{opacity:1;transform:none}
+body.noanim *{animation:none!important;transition:none!important}body.noanim .rv{opacity:1;transform:none}
+footer{text-align:center;color:var(--mut);padding:30px 18px;border-top:4px solid var(--ac);font-size:.85rem}
+@media(max-width:700px){nav{display:none}}
+#panel{max-height:75vh;overflow:auto}
+.hr{display:flex;gap:8px;align-items:center}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:20;padding:16px}
+#modal.on{display:grid}
+.mbox{position:relative;background:var(--card);border:4px solid var(--ac);box-shadow:6px 6px 0 #000;padding:22px;width:min(380px,100%);max-height:90vh;overflow:auto}
+.mbox h3{margin:0 0 14px;font-size:.9rem}
+.x{position:absolute;right:10px;top:10px;padding:4px 10px}
+.gbtn{display:block;width:100%;margin-bottom:10px;background:#fff;color:#111}
+.gbtn[data-p=Discord]{background:#5865f2;color:#fff}
+.note{color:var(--mut);font-size:.82rem;margin:6px 0}
+.or{text-align:center;color:var(--mut);margin:14px 0;font-size:.85rem}
+.prow{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.pic{position:relative;width:80px;height:80px;flex:none;display:grid;place-items:center;background:var(--ac);color:var(--act);border:3px solid #000;cursor:pointer;overflow:hidden;font-size:1.6rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img:not([src]){display:none}
+#pnick{width:100%}
+.mini{width:22px;height:22px;object-fit:cover;vertical-align:middle;margin-right:6px;border:2px solid #000}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.hello{position:relative;font-weight:700;margin:0 0 14px;color:#fff;text-shadow:2px 2px 0 #000}
+body.modern .hello{text-shadow:none;color:var(--ac)}
+body.modern .mbox{border-radius:20px;border:1px solid var(--ac);box-shadow:0 0 30px var(--gl)}
+body.modern .pic,body.modern .mini{border-radius:50%;border:none}
+@media(max-width:700px){header{flex-wrap:wrap}.hr{flex-wrap:wrap}.hr button{padding:8px 10px;font-size:.8rem}.hr{gap:6px}}
+.big{font-size:1.2rem;color:var(--ac);display:block;margin-bottom:6px}
+.promo{background:var(--ac);color:var(--act);padding:10px 14px;border:3px solid #000;font-weight:700;margin-bottom:14px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4}body.noanim #snow{display:none}
+body.modern{--gl:color-mix(in srgb,var(--ac) 45%,transparent);background:radial-gradient(circle at 15% 0%,color-mix(in srgb,var(--ac) 32%,transparent),transparent 40%),radial-gradient(circle at 90% 55%,color-mix(in srgb,var(--ac) 24%,transparent),transparent 45%),var(--bg);background-attachment:fixed}
+body.modern .px{font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:1px}
+body.modern header{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ac);box-shadow:0 0 20px var(--gl)}
+body.modern .logo{font-size:1.3rem;text-shadow:0 0 12px var(--ac)}
+body.modern button{border:none;border-radius:999px;box-shadow:0 0 16px var(--gl);padding:11px 20px}
+body.modern button:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 28px var(--ac)}
+body.modern button:active{transform:scale(.97)}
+body.modern button.o{background:transparent;color:var(--tx);border:1px solid var(--ac)}
+body.modern .hero{background:none;padding-bottom:60px}
+body.modern .hero:after,body.modern .cloud{display:none}
+body.modern .hero h1{font-size:clamp(2.2rem,8vw,4.5rem);text-shadow:0 0 12px var(--ac),0 0 40px var(--ac)}
+body.modern .hero p{text-shadow:none;color:var(--mut)}
+body.modern .ipbox{background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid var(--ac);border-radius:16px;box-shadow:0 0 24px var(--gl);backdrop-filter:blur(8px)}
+body.modern .ipbox code{font-family:ui-monospace,monospace;font-size:1rem;color:var(--ac);text-shadow:0 0 10px var(--ac)}
+body.modern .card,body.modern .ceo,body.modern details,body.modern #panel{border:1px solid var(--ac);border-radius:18px;background:color-mix(in srgb,var(--card) 65%,transparent);backdrop-filter:blur(10px);box-shadow:0 0 16px var(--gl)}
+body.modern .card:hover{box-shadow:0 0 34px var(--ac);transform:translateY(-6px)}
+body.modern .card h3{font-size:1.05rem}
+body.modern .num,body.modern .av{border:none;border-radius:12px;box-shadow:0 0 14px var(--ac)}
+body.modern .av{border-radius:50%}
+body.modern h2{text-shadow:0 0 14px var(--ac);font-size:1.6rem}
+body.modern h2:before{content:"";display:inline-block;width:10px;height:1em;vertical-align:-.15em;margin-right:10px;border-radius:5px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+body.modern .vip.top{border-color:#ffd500;box-shadow:0 0 30px #ffd500;animation:pulse 2s ease-in-out infinite}
+body.modern .promo{border:none;border-radius:14px;box-shadow:0 0 22px var(--ac)}
+body.modern input{border:1px solid var(--ac);border-radius:999px;padding:10px 16px}
+body.modern .th i{border-radius:50%;border:1px solid #fff}
+body.modern footer{border-top:1px solid var(--ac)}
+@keyframes pulse{50%{box-shadow:0 0 50px #ffd500}}
+.ic{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+#smodal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:20;padding:16px}#smodal.on{display:grid}
+#area .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cm{display:block;width:100%;text-align:left;margin:6px 0;font-size:.8rem;padding:6px 10px;box-shadow:2px 2px 0 #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+textarea{width:100%;padding:10px;border:3px solid #000;background:#fff;color:#000;font:inherit;resize:vertical}
+body.modern #smodal .mbox,body.mc #smodal .mbox{}
+body.modern .mbox{border-radius:20px}
+.stf{text-align:center}.stf.open{border-style:dashed;opacity:.8}
+.sav{width:80px;height:80px;margin:0 auto 12px;background:var(--ac);color:var(--act);border:4px solid #000;display:grid;place-items:center;font-size:1.4rem;overflow:hidden}.sav img{width:100%;height:100%;object-fit:cover}
+body.modern .sav{border:none;border-radius:50%;box-shadow:0 0 14px var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.chips button{padding:6px 10px;font-size:.8rem;box-shadow:2px 2px 0 #000}
+#cart{position:fixed;right:14px;top:calc(66px + env(safe-area-inset-top,0px));background:var(--card);border:4px solid var(--ac);padding:16px;width:min(320px,92vw);max-height:75vh;overflow:auto;display:none;z-index:9;box-shadow:6px 6px 0 #000}#cart.on{display:block}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.crow button{padding:2px 8px}.tot{margin:12px 0;font-weight:800}
+@keyframes flk{0%,100%{text-shadow:0 0 10px #ff5a1f,0 0 30px #ff2a00}50%{text-shadow:0 0 18px #ffb000,0 0 44px #ff5a1f}}
+body[data-mode=Fogo] .hero h1,body[data-mode=Nether] .hero h1,body[data-mode=Fogo] .logo{animation:flk 1.4s ease-in-out infinite}
+body[data-mode=Gelo] .card,body[data-mode=Luz] .card,body[data-mode=Diamante] .card,body[data-mode=End] .card,body[data-mode="Água"] .card{box-shadow:0 0 16px var(--ac)}
+body.modern #cart{border:1px solid var(--ac);border-radius:18px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px);box-shadow:0 0 16px var(--gl)}
+body.mc{background:#5a3b22 repeating-conic-gradient(#6b4a2b 0 25%,#5a3b22 0 50%) 0 0/48px 48px;background-attachment:fixed}
+body.mc header,body.mc footer{background:#3a3a3a;color:#ddd}
+body.mc button{background:#8b8b8b;color:#fff;text-shadow:2px 2px 0 #3f3f3f;border:3px solid #000;border-radius:0;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #555;font-family:"Press Start 2P",ui-monospace,monospace;font-size:.6rem;padding:12px 14px}
+body.mc button:hover{background:#7b8fd6;transform:none;box-shadow:inset 3px 3px 0 #b7c4f5,inset -3px -3px 0 #4a5aa5}
+body.mc button.o{background:#6b6b6b}
+body.mc .card,body.mc .ceo,body.mc details,body.mc #panel,body.mc #cart,body.mc .mbox{background:#c6c6c6;color:#3f3f3f;border:4px solid #000;border-radius:0;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555}
+body.mc .card p,body.mc .note,body.mc details p,body.mc ol.rules,body.mc .or,body.mc .ceo p,body.mc .vip ul,body.mc .vip .old{color:#555}
+body.mc .card:hover{transform:none;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555,0 0 0 4px var(--ac)}
+body.mc .price,body.mc .big{color:#2b6a1a}body.mc h2{color:#fff;text-shadow:3px 3px 0 #000}
+
+</style>
+</head>
+<body>
+<header>
+<div class="logo px">Resenha<b>MC</b></div>
+<nav><a href="#entrar">Como entrar</a><a href="#modos">Servidor</a><a href="#loja">Loja</a><a href="#regras">Regras</a><a href="#ceo">CEO</a><a href="#staff">Equipe</a><a href="#" id="sl">🔒 Área Staff</a><a href="#faq">FAQ</a></nav>
+<div class="hr"><button class="o" id="acc">Entrar</button><button class="o" id="cartb">🛒 <b id="cc">0</b></button><button class="o" id="hip">Copiar IP</button><a class="dc" target="_blank" rel="noopener"><button class="o"><svg class="ic"><use href="#dcI"/></svg>Discord</button></a><button class="o" id="cfg">⚙ Config</button></div>
+</header>
+<div id="panel">
+<b class="px" style="font-size:.7rem">Temas</b><div class="th" id="themes"></div>
+<b class="px" style="font-size:.7rem">Layout</b><div class="btns" style="margin:8px 0 14px"><button id="lc">Classic</button><button id="lm" class="o">Moderno</button><button id="lx" class="o">Minecraft</button></div>
+<button class="o" id="anim" style="width:100%">Animações: ligadas</button>
+<b class="px" style="font-size:.7rem;display:block;margin-top:14px">Modos</b><div class="chips" id="modes"></div>
+</div>
+
+<div class="hero">
+<div class="cloud" style="top:30px"></div><div class="cloud c2"></div>
+<h1 class="px">ResenhaMC</h1>
+<p>Servidor de Minecraft Java pra galera da resenha. Entra, constrói e zoa com a gente!</p>
+<p class="hello" id="hello"></p>
+<div class="ipbox"><code class="px">ResenhaMC.aternos.me</code><button id="cpip">Copiar IP</button></div>
+<div class="btns"><a class="dc" target="_blank" rel="noopener"><button>Entrar no Discord</button></a><a href="#loja"><button class="o">Ver loja</button></a></div>
+</div>
+
+<section id="entrar" class="rv"><h2 class="px">Como entrar</h2>
+<div class="grid">
+<div class="card"><span class="num px">1</span><h3 class="px">Abra o Minecraft</h3><p>Use o Minecraft Java Edition e vá em Multijogador.</p></div>
+<div class="card"><span class="num px">2</span><h3 class="px">Adicione o IP</h3><p>Clique em "Adicionar servidor" e cole o IP que você copiou acima.</p></div>
+<div class="card"><span class="num px">3</span><h3 class="px">Entre no Discord</h3><p>O servidor roda no Aternos e liga sob demanda. Avisos e novidades ficam no Discord.</p></div>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="dcI" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 01.079.009c.12.1.245.198.372.293a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol><symbol id="ggI" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol></svg>
+<div id="cart"><b class="px" style="font-size:.75rem">🛒 Carrinho</b><div id="ci"></div><div class="tot">Total: <b id="ct">R$ 0,00</b></div><div class="btns"><a class="dc" target="_blank" rel="noopener"><button id="cfin">Finalizar no Discord</button></a><button class="o" id="cclr">Limpar</button></div><p class="note">Ao finalizar, o pedido é copiado. Cole no ticket do Discord.</p></div>
+<div id="modal"><div class="mbox"><button class="o x" id="mx">✕</button>
+<h3 class="px" id="mt">Entrar / Criar conta</h3>
+<button class="gbtn" data-p="Google"><svg class="ic"><use href="#ggI"/></svg>Entrar com Google</button>
+<button class="gbtn" data-p="Discord"><svg class="ic"><use href="#dcI"/></svg>Entrar com Discord</button>
+<p class="note" id="pn"></p>
+<div id="accl"></div>
+<div class="or">ou crie uma conta só com nick e foto</div>
+<div class="prow"><label class="pic">📷<img id="pv" alt=""><input type="file" id="pf" accept="image/*" hidden></label><div><input id="pnick" maxlength="16" placeholder="Seu nick"><p class="note">Toque no quadrado para escolher a foto. Cada nick é único e nomes como 4edq, admin e staff são reservados.</p></div></div>
+<input id="pown" type="password" placeholder="Código de dono" style="display:none;width:100%;margin-bottom:12px">
+<div class="btns"><button id="pok">Salvar e entrar</button><button class="o" id="pout" style="display:none">Sair</button></div>
+</div></div>
+<canvas id="snow"></canvas>
+<section id="modos" class="rv"><h2 class="px">O que rola no servidor</h2>
+<div class="grid">
+<div class="card"><span class="num px">⛏</span><h3 class="px">Survival</h3><p>Minere, construa e sobreviva junto com a galera.</p></div>
+<div class="card"><span class="num px">🏆</span><h3 class="px">Eventos</h3><p>Torneios, caça ao tesouro e competição de construção.</p></div>
+<div class="card"><span class="num px">🎁</span><h3 class="px">Sorteios</h3><p>VIPs e prêmios sorteados direto no Discord.</p></div>
+<div class="card"><span class="num px">💬</span><h3 class="px">Comunidade</h3><p>Uma resenha boa todo dia, dentro e fora do jogo.</p></div>
+</div></section>
+<section class="rv"><div class="grid">
+<div class="card"><b class="big px">100%</b><p>Grátis para jogar</p></div>
+<div class="card"><b class="big px">5</b><p>VIPs na loja</p></div>
+<div class="card"><b class="big px">3</b><p>Cupons de 10%</p></div>
+<div class="card"><b class="big px">30</b><p>Temas de cores</p></div>
+</div></section>
+<section id="loja" class="rv"><h2 class="px">Loja de VIPs</h2>
+<div class="promo">🎄 Promoção de Natal: use o cupom <b>Natal10</b> e ganhe 10% de desconto!</div>
+<div class="cp"><input id="cup" placeholder="Cupom de desconto"><button id="ap">Aplicar</button></div>
+<div class="msg" id="msg"></div>
+<div class="grid" id="shop"></div></section>
+
+<section id="regras" class="rv"><h2 class="px">Regras</h2>
+<div class="card"><ol class="rules">
+<li>Respeite todo mundo. Nada de ofensa, preconceito ou xingamento pesado.</li>
+<li>Proibido hack, x-ray, dupe ou qualquer vantagem injusta.</li>
+<li>Não destrua nem roube construções dos outros (grief).</li>
+<li>Sem spam, flood ou propaganda de outros servidores.</li>
+<li>A equipe tem a palavra final. Dúvidas? Chama no Discord.</li>
+</ol></div></section>
+
+<section id="ceo" class="rv"><h2 class="px">CEO</h2>
+<div class="ceo"><div class="av px"><img alt="4edq" src="data:image/jpeg;base64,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"></div><div><h3 class="px" style="margin:0 0 8px;font-size:1rem">4edq</h3><p style="color:var(--mut);margin:0">Fundador e DEV do ResenhaMC</p>
+<div class="btns"><a class="dc" target="_blank" rel="noopener"><button>Entrar no Discord</button></a><button class="o" id="cpy">Copiar user: 4edq</button></div></div></div></section>
+
+<section id="staff" class="rv"><h2 class="px">Equipe</h2>
+<div class="grid" id="stg"></div>
+<p class="note" style="margin-top:16px">Quer entrar pra staff? Abre um ticket no Discord e fala com o 4edq.</p>
+<div class="btns"><a class="dc" target="_blank" rel="noopener"><button>Candidatar no Discord</button></a></div></section>
+
+<section id="faq" class="rv"><h2 class="px">Perguntas frequentes</h2>
+<details><summary>O servidor está offline, e agora?</summary><p>Ele roda no Aternos, então liga e desliga conforme o uso. Chame a galera no Discord que alguém liga pra você.</p></details>
+<details><summary>Como compro um VIP?</summary><p>Escolha o VIP na loja, aplique seu cupom se tiver e abra um ticket no Discord para finalizar.</p></details>
+<details><summary>Posso entrar com Minecraft pirata?</summary><p>Pergunte no Discord, a equipe responde as regras de acesso por lá.</p></details>
+</section>
+
+<section id="area" style="display:none"><h2 class="px">🔒 Área Staff</h2>
+<div class="grid">
+<div class="card"><h3 class="px">Comandos</h3><p class="note">Clique para copiar (comandos do Minecraft puro).</p><div id="cmds"></div></div>
+<div class="card"><h3 class="px">Respostas prontas</h3><p class="note">Clique para copiar e colar no ticket.</p><div id="rsp"></div></div>
+<div class="card"><h3 class="px">Notas</h3><textarea id="nt" rows="9" placeholder="Anotações da staff (ficam salvas só neste aparelho)"></textarea></div>
+<div class="card"><h3 class="px">Atalhos</h3><div class="btns"><a href="https://aternos.org/servers/" target="_blank" rel="noopener"><button>Painel Aternos</button></a><a class="dc" target="_blank" rel="noopener"><button>Discord</button></a><button class="o" id="slo">Sair da área</button></div></div>
+</div></section>
+<div id="smodal"><div class="mbox"><button class="o x" id="smx">✕</button><h3 class="px">Área Staff</h3><p class="note">Digite o código da staff.</p><input id="scode" type="password" placeholder="Código" style="width:100%;margin-bottom:12px"><p class="note" id="sn"></p><button id="sok">Entrar</button></div></div>
+<footer>© 2026 ResenhaMC · Criado por 4edq · <a href="#" id="sl2">🔒 Área Staff</a> · Não afiliado à Mojang/Microsoft.</footer>
+
+<script>
+const DISCORD="https://discord.gg/SYkwjyHw52";
+const IP="ResenhaMC.aternos.me";
+const COUPONS={"4EDQ10":.1,"RESENHA10":.1,"NATAL10":.1};
+const VIPS=[["Vip",14.9,["Tag Vip","Kit Vip","2 homes"]],["MVP",24.9,["Tag MVP","Kit MVP","5 homes","Cor no chat"]],["MVP+",39.9,["Tag MVP+","Kit MVP+","10 homes","/nick"]],["Celestial",59.9,["Tag Celestial","Kit Celestial","20 homes","Prioridade na fila"]],["Beta",99.9,["Tag Beta exclusiva","Todos os benefícios","Homes ilimitadas","Acesso antecipado","Suporte VIP"]]];
+const THEMES={"Preto/Branco":["#0d0d0d","#1a1a1a","#fff","#fff","#000"],"Branco/Preto":["#f2f2f2","#fff","#111","#111","#fff"],"Verde":["#14110f","#241e1a","#fff","#5dbb3f","#000"],"Rosa":["#1a0d14","#2b1521","#fff","#ff4fa3","#000"],"Azul":["#0a1424","#12233d","#fff","#3d9bff","#000"],"Cinza":["#222","#333","#eee","#9aa0a6","#000"],"Amarelo":["#1a1800","#2b2800","#fff","#ffd500","#000"],"Laranja":["#1a1007","#2b1b0c","#fff","#ff8a1f","#000"],"Roxo":["#150d24","#22153b","#fff","#a566ff","#000"],"Vermelho":["#1a0a0a","#2b1111","#fff","#ff3b3b","#000"],"Ciano":["#061418","#0c262e","#fff","#00e5ff","#000"],"Magenta":["#18061a","#2a0c2e","#fff","#ff2bd6","#000"],"Lima":["#101700","#1b2800","#fff","#b6ff00","#000"],"Dourado":["#181305","#2a210b","#fff","#f5b800","#000"],"Vinho":["#1a0610","#2e0b1b","#fff","#d6245c","#fff"],"Menta":["#04170f","#0a291c","#fff","#2fffb0","#000"],"Marrom":["#1a120c","#2d2016","#fff","#c58a55","#000"],"Índigo":["#0a0a22","#14143d","#fff","#6a6aff","#fff"],"Coral":["#1a0c0b","#2e1614","#fff","#ff6f61","#000"],"Lavanda":["#14101f","#221a36","#fff","#b79cff","#000"],"Esmeralda":["#04160f","#0a2b1d","#fff","#00c874","#000"],"Gelo":["#07131f","#0f2a40","#eaf7ff","#7fdcff","#000"],"Luz":["#fffbe8","#fff3c0","#222","#ffb300","#000"],"Água":["#03121f","#06283f","#fff","#1e90ff","#000"],"Neve":["#101a26","#1b2a3b","#fff","#dfefff","#000"],"Fogo":["#1a0800","#2e1100","#fff","#ff5a1f","#000"],"Nether":["#1a0606","#2d0d0d","#fff","#e03a2f","#000"],"End":["#0b0614","#1a1030","#fff","#c27bff","#000"],"Diamante":["#04191c","#0a2f35","#fff","#3fe6e6","#000"],"Slime":["#08170a","#10290f","#fff","#6bdc3a","#000"]};
+let disc=0;const $=s=>document.getElementById(s);
+const fm=v=>"R$ "+v.toFixed(2).replace(".",",");
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function render(){$("shop").innerHTML=VIPS.map(([n,p,f],i)=>`<div class="card vip${i==4?" top":""}"><h3 class="px">${n}${i==4?'<span class="tag">TOP</span>':""}</h3><span class="old">${disc?fm(p):""}</span><div class="price">${fm(p*(1-disc))}</div><ul>${f.map(x=>`<li>✔ ${x}</li>`).join("")}</ul><button onclick="addC('${n}')">🛒 Adicionar</button></div>`).join("")}
+let cart=[];try{cart=JSON.parse(ld("rmcCart")||"[]").filter(n=>VIPS.some(v=>v[0]===n))}catch(e){}
+const pr=n=>VIPS.find(v=>v[0]===n)[1]*(1-disc),cartTotal=()=>cart.reduce((a,n)=>a+pr(n),0),svC=()=>sv("rmcCart",JSON.stringify(cart));
+function addC(n){if(!cart.includes(n))cart.push(n);svC();renderCart();$("cart").classList.add("on");$("panel").classList.remove("on")}
+function renderCart(){const l=$("ci");l.textContent="";cart.forEach(n=>{const d=document.createElement("div"),t=document.createElement("span"),x=document.createElement("button");d.className="crow";t.textContent=n+" — "+fm(pr(n));x.className="o";x.textContent="✕";x.onclick=()=>{cart=cart.filter(y=>y!==n);svC();renderCart()};d.append(t,x);l.appendChild(d)});if(!cart.length)l.textContent="Carrinho vazio.";$("ct").textContent=fm(cartTotal());$("cc").textContent=cart.length}
+$("cartb").onclick=()=>{$("cart").classList.toggle("on");$("panel").classList.remove("on")};
+$("cclr").onclick=()=>{cart=[];svC();renderCart()};
+$("cfin").onclick=()=>{if(!cart.length)return;const c=disc?$("cup").value.trim().toUpperCase():"";copy("Pedido ResenhaMC\nNick: "+(usr?usr.nick:"(sem conta)")+"\nVIPs: "+cart.join(", ")+(c?"\nCupom: "+c:"")+"\nTotal: "+fm(cartTotal()),$("cfin"),"Finalizar no Discord")};
+$("ap").onclick=()=>{const c=$("cup").value.trim().toUpperCase();if(COUPONS[c]){disc=COUPONS[c];$("msg").textContent="Cupom "+c+" aplicado: 10% de desconto!"}else{disc=0;$("msg").textContent="Cupom inválido."}render()};
+document.querySelectorAll(".dc").forEach(a=>a.href=DISCORD);
+function copy(t,btn,orig){const done=()=>{btn.textContent="Copiado! ✔";setTimeout(()=>btn.textContent=orig,1800)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});else{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(e){}x.remove();done()}}
+$("cpy").onclick=()=>copy("4edq",$("cpy"),"Copiar user: 4edq");
+$("cpip").onclick=()=>copy(IP,$("cpip"),"Copiar IP");
+$("hip").onclick=()=>copy(IP,$("hip"),"Copiar IP");
+$("cfg").onclick=()=>{$("panel").classList.toggle("on");$("cart").classList.remove("on")};
+function setTheme(n){const t=THEMES[n],r=document.documentElement.style;["--bg","--card","--tx","--ac","--act"].forEach((k,i)=>r.setProperty(k,t[i]));r.setProperty("--mut",/^#[12]/.test(t[2])?"#555":"#b9aea4");sv("rmcTheme",n)}
+$("themes").innerHTML=Object.keys(THEMES).map(n=>`<i title="${n}" data-n="${n}" style="background:${THEMES[n][3]}"></i>`).join("");
+$("themes").onclick=e=>{if(e.target.dataset.n){setMode("Nenhum");setTheme(e.target.dataset.n)}};
+function setAnim(on){document.body.classList.toggle("noanim",!on);$("anim").textContent="Animações: "+(on?"ligadas":"desligadas");sv("rmcAnim",on?"1":"0")}
+$("anim").onclick=()=>setAnim(document.body.classList.contains("noanim"));
+function setLay(m){const c=document.body.classList;c.toggle("modern",m==="m");c.toggle("mc",m==="x");[["lc","c"],["lm","m"],["lx","x"]].forEach(([i,k])=>$(i).classList.toggle("o",k!==m));sv("rmcLay",m)}
+$("lc").onclick=()=>setLay("c");$("lm").onclick=()=>setLay("m");$("lx").onclick=()=>setLay("x");
+let snowOn=false,fl=[],raf;const cv=$("snow"),cx=cv.getContext("2d");
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+let fx="snow",fxc="#fff";
+function sn(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=fxc;const H=cv.height,W=cv.width;fl.forEach(f=>{if(fx==="snow"){f.y+=f.v;f.x+=Math.sin(f.y/40)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}cx.fillRect(f.x,f.y,f.s,f.s)}else if(fx==="ember"){f.y-=f.v;f.x+=Math.sin(f.y/30)*.8;if(f.y<-5){f.y=H+5;f.x=Math.random()*W}cx.globalAlpha=Math.max(0,f.y/H);cx.fillRect(f.x,f.y,f.s,f.s);cx.globalAlpha=1}else if(fx==="bubble"){f.y-=f.v*.6;f.x+=Math.sin(f.y/25)*.6;if(f.y<-10){f.y=H+10;f.x=Math.random()*W}cx.strokeStyle=fxc;cx.beginPath();cx.arc(f.x,f.y,f.s,0,6.3);cx.stroke()}else{f.t=(f.t||0)+.05;cx.globalAlpha=(Math.sin(f.t+f.v*5)+1)/2;cx.fillRect(f.x,f.y,f.s,f.s);cx.globalAlpha=1}});raf=requestAnimationFrame(sn)}
+const MODES={"Gelo":["#0a2a4a","#8fdcff","#e8f8ff","#9ccfe8","snow","#d9f3ff"],"Luz":["#ffb300","#fff7c2","#fff2a8","#e0b84a","spark","#fff"],"Água":["#021a33","#1e90ff","#7fd0ff","#0a4f8f","bubble","#bfe8ff"],"Neve":["#1f3b57","#e8f1fa","#fff","#c9d9e8","snow","#fff"],"Fogo":["#2a0600","#ff5a1f","#ff7a00","#3a0d00","ember","#ff8a1f"],"Nether":["#2a0505","#8a1c1c","#7a2a2a","#3a0f0f","ember","#ff4a2a"],"End":["#0b0614","#4b2a7a","#e8e3a0","#9a9660","spark","#e0b3ff"],"Diamante":["#063a42","#3fe6e6","#4ee3d9","#1d7c82","spark","#aaffff"],"Slime":["#0b2a0b","#6bdc3a","#7be04a","#2b6a1a","bubble","#b8ff90"]};
+function setFx(t,c){cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height);fl=[];if(t){fx=t;fxc=c;fl=Array.from({length:90},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,v:1+Math.random()*2,s:2+Math.random()*3}));sn()}}
+function setMode(m){const M=MODES[m],r=document.documentElement.style;["--h1","--h2","--g1","--g2"].forEach((k,i)=>M?r.setProperty(k,M[i]):r.removeProperty(k));document.body.dataset.mode=M?m:"";if(M){setTheme(m);setFx(M[4],M[5])}else setFx(null);document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("o",x.dataset.m!==(M?m:"Nenhum")));sv("rmcMode",M?m:"")}
+$("modes").innerHTML=["Nenhum",...Object.keys(MODES)].map(m=>`<button class="${m==="Nenhum"?"":"o"}" data-m="${m}">${m}</button>`).join("");
+$("modes").onclick=e=>{if(e.target.dataset.m)setMode(e.target.dataset.m)};
+const RES=["4edq","admin","adm","staff","dono","ceo","resenhamc","mod","moderador","dev","fundador","owner"],nm=n=>n.toLowerCase().replace(/[^a-z0-9]/g,"");
+let accts={},usr=null,tmpPic="";
+try{accts=JSON.parse(ld("rmcAccts")||"{}");usr=accts[ld("rmcCur")]||null}catch(e){}
+const saveA=c=>{sv("rmcAccts",JSON.stringify(accts));sv("rmcCur",c||"")};
+function paintUser(){const a=$("acc");a.textContent="";if(usr){if(usr.photo){const i=document.createElement("img");i.className="mini";i.src=usr.photo;a.appendChild(i)}a.appendChild(document.createTextNode(usr.nick))}else a.textContent="Entrar";$("hello").textContent=usr?"Bem-vindo, "+usr.nick+(usr.owner?"! 👑":"! 👋"):"";$("pout").style.display=usr?"":"none";$("mt").textContent=usr?"Sua conta":"Entrar / Criar conta"}
+function setPv(){const p=$("pv");if(tmpPic)p.src=tmpPic;else p.removeAttribute("src")}
+function renderAcc(){const l=$("accl");l.textContent="";if(usr)return;Object.keys(accts).forEach(k=>{const b=document.createElement("button");b.className="o";b.style.margin="0 6px 6px 0";b.textContent="Entrar como "+accts[k].nick;b.onclick=()=>{usr=accts[k];saveA(k);paintUser();$("modal").classList.remove("on")};l.appendChild(b)})}
+function openM(){renderAcc();$("pown").value="";$("pown").style.display="none";tmpPic=usr&&usr.photo||"";$("pnick").value=usr?usr.nick:"";setPv();$("pn").textContent="";$("modal").classList.add("on")}
+$("acc").onclick=openM;$("mx").onclick=()=>$("modal").classList.remove("on");
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("on")};
+document.querySelectorAll(".gbtn").forEach(b=>b.onclick=()=>{$("pn").textContent="O login com "+b.dataset.p+" não funciona neste site (precisa de um servidor de login). Crie a conta com nick e foto aqui embaixo. Dono: use o nick 4edq e o código de dono."});
+$("pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);tmpPic=c.toDataURL("image/jpeg",.8);setPv()};im.src=r.result};r.readAsDataURL(f)};
+const OWNH="d150fd73c305105f32b03e5c13c4bd37f7e78528c37dc5ac938a0a234e372d42";
+async function ownOk(c){try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(c.trim()));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")===OWNH}catch(e){return false}}
+$("pnick").oninput=()=>{$("pown").style.display=nm($("pnick").value)==="4edq"&&!(usr&&usr.k==="4edq")?"block":"none"};
+$("pok").onclick=async()=>{const n=$("pnick").value.trim(),k=nm(n);if(!/^\w{3,16}$/.test(n)){$("pn").textContent="Nick de 3 a 16 letras, números ou _.";return}const mine=usr&&usr.k===k;let own=mine&&usr.owner;if(k==="4edq"&&!mine){own=await ownOk($("pown").value);if(!own){$("pn").textContent="O nick 4edq é do dono. Digite o código de dono certo.";return}}else if(RES.includes(k)&&!mine){$("pn").textContent="Esse nick é reservado. Escolha outro.";return}if(accts[k]&&!mine){$("pn").textContent="Esse nick já está em uso! Escolha outro.";return}if(usr&&usr.k!==k)delete accts[usr.k];usr={nick:n,photo:tmpPic,k:k,owner:own||undefined};accts[k]=usr;saveA(k);paintUser();$("modal").classList.remove("on")};
+$("pout").onclick=()=>{usr=null;sv("rmcCur","");paintUser();$("modal").classList.remove("on")};
+paintUser();
+const ly=ld("rmcLay");if(ly==="m"||ly==="x")setLay(ly);
+const st=ld("rmcTheme");if(st&&THEMES[st])setTheme(st);const sm=ld("rmcMode");if(sm&&MODES[sm])setMode(sm);if(ld("rmcAnim")==="0")setAnim(false);
+const STAFF=[["4edq","Fundador e DEV"],["Vaga aberta","Admin"],["Vaga aberta","Moderador"],["Vaga aberta","Ajudante"]];
+STAFF.forEach(([n,r],i)=>{const c=document.createElement("div"),a=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");c.className="card stf"+(i?" open":"");a.className="sav px";if(i===0){const im=document.createElement("img");im.src=document.querySelector(".av img").src;im.alt=n;a.appendChild(im)}else a.textContent="?";h.className="px";h.textContent=n;p.textContent=r;c.append(a,h,p);$("stg").appendChild(c)});
+const SH="cd72e15c883d06c25dc49b5d9e95c46deab894d55c773e87cebb2afad5c33aad";
+async function sha(c){try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(c.trim()));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return""}}
+const CMDS=["/kick <nick> <motivo>","/ban <nick> <motivo>","/pardon <nick>","/whitelist add <nick>","/tp <nick> <nick>","/gamemode creative <nick>","/time set day","/weather clear","/say <mensagem>","/give <nick> diamond 1"];
+const RSP=[["Boas-vindas","Fala! Bem-vindo ao ResenhaMC! O IP é ResenhaMC.aternos.me. Qualquer dúvida é só chamar a staff aqui no ticket."],["Entrega de VIP","Pagamento confirmado! Seu VIP já foi liberado no servidor. Entra no jogo e confere. Qualquer problema me chama aqui."],["Pedir print","Pode mandar um print ou vídeo do que aconteceu pra gente analisar?"],["Aviso de regra","Atenção: isso vai contra as regras do ResenhaMC. Da próxima vez a punição vai ser maior."],["Servidor offline","O servidor está offline no momento. Já estamos ligando, aguarda uns minutinhos!"]];
+function mkB(l,t,box){const b=document.createElement("button");b.className="o cm";b.textContent=l;b.onclick=()=>copy(t,b,l);box.appendChild(b)}
+CMDS.forEach(c=>mkB(c,c,$("cmds")));RSP.forEach(([l,t])=>mkB(l,t,$("rsp")));
+try{$("nt").value=localStorage.getItem("rmcNotes")||""}catch(e){}$("nt").oninput=()=>sv("rmcNotes",$("nt").value);
+function unlock(on){$("area").style.display=on?"block":"none";try{sessionStorage.setItem("rmcStf",on?"1":"")}catch(e){}if(on)$("area").scrollIntoView({behavior:"smooth"})}
+function openS(e){e.preventDefault();if($("area").style.display==="block"){$("area").scrollIntoView({behavior:"smooth"});return}$("sn").textContent="";$("scode").value="";$("smodal").classList.add("on")}
+$("sl").onclick=openS;$("sl2").onclick=openS;$("smx").onclick=()=>$("smodal").classList.remove("on");
+$("smodal").onclick=e=>{if(e.target.id==="smodal")$("smodal").classList.remove("on")};
+$("sok").onclick=async()=>{const h=await sha($("scode").value);if(h&&(h===SH||h===OWNH)){$("smodal").classList.remove("on");unlock(true)}else $("sn").textContent="Código errado."};
+$("slo").onclick=()=>{unlock(false);scrollTo({top:0,behavior:"smooth"})};
+try{if(sessionStorage.getItem("rmcStf")==="1")$("area").style.display="block"}catch(e){}
+const r0=render;render=function(){r0();renderCart()};render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
